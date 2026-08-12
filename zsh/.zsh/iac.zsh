@@ -15,3 +15,7 @@ alias tggraph='terragrunt graph'
 alias tgvalidate='terragrunt validate'
 
 alias tgformat='terragrunt format'
+
+# Cache cleanup — removes .terragrunt-cache/, .terraform/ and lockfiles.
+# Use `tgclean --plugin-cache` to also wipe $TF_PLUGIN_CACHE_DIR above.
+alias tgclean='~/.zsh/scripts/terragrunt-cache-clean.sh'

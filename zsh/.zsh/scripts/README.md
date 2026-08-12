@@ -6,13 +6,14 @@ Professional shell scripts for system administration and development workflows.
 
 ```
 scripts/
-├── brew-update.sh          # Homebrew package management
-├── git-branch-cleanup.sh   # Git branch cleanup utility
-├── git-branch-update.sh    # Git branch rebase-update utility
-├── hist-hygiene.sh         # Shell history secret redaction
-├── docs/                   # Per-script reference
-├── lib/                    # Shared libraries (colors/common/logging/validation/hist-patterns)
-└── tests/                  # Bats test suite
+├── brew-update.sh              # Homebrew package management
+├── git-branch-cleanup.sh       # Git branch cleanup utility
+├── git-branch-update.sh        # Git branch rebase-update utility
+├── hist-hygiene.sh             # Shell history secret redaction
+├── terragrunt-cache-clean.sh   # Terragrunt/Terraform cache cleanup
+├── docs/                       # Per-script reference
+├── lib/                        # Shared libraries (colors/common/logging/validation/hist-patterns)
+└── tests/                      # Bats test suite
 ```
 
 ## Scripts
@@ -23,6 +24,7 @@ scripts/
 | `git-branch-cleanup.sh` | [docs/git-branch-cleanup.md](docs/git-branch-cleanup.md) | Safe local branch cleanup with protections |
 | `git-branch-update.sh` | [docs/git-branch-update.md](docs/git-branch-update.md) | Safe rebase of current branch onto remote base branch |
 | `hist-hygiene.sh` | [docs/hist-hygiene.md](docs/hist-hygiene.md) | Detect + redact secrets in shell history |
+| `terragrunt-cache-clean.sh` | [docs/terragrunt-cache-clean.md](docs/terragrunt-cache-clean.md) | Clean `.terragrunt-cache/`, `.terraform/`, lockfiles, plugin cache |
 
 ## Aliases
 
@@ -37,6 +39,7 @@ Configured in `~/.zsh/aliases.zsh`:
 | `histclear` | `hist-hygiene.sh --clear` | Redact secrets in shell history (in-place) |
 | `histstop` | zsh function | Pause history recording in current session |
 | `histstart` | zsh function | Resume history recording in current session |
+| `tgclean` | `terragrunt-cache-clean.sh` | Clean Terragrunt/Terraform caches (defined in `iac.zsh`) |
 
 ## Shared Libraries
 
