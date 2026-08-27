@@ -55,6 +55,7 @@ brew "renovate" # Dependency updates
 brew "yarn" # JavaScript package manager
 brew "fnm" # Fast and simple Node.js version manager
 brew "pnpm" # Fast, disk space efficient package manager
+brew "bun" # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "postgresql@14" # PostgreSQL C client library (version 14)
 brew "libpq" # PostgreSQL C client library
 brew "sqlite" # SQLite is a C-language library SQL database engine

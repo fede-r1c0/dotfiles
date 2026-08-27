@@ -60,4 +60,4 @@ alias gbu='~/.zsh/scripts/git-branch-update.sh'  # Rebase current branch onto or
 
 # Custom aliases
 alias bu='~/.zsh/scripts/brew-update.sh' # Brew update script
-alias claude-mem='"$HOME/.bun/bin/bun" "$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'
+alias claude-mem='bun "$HOME/.claude/plugins/marketplaces/thedotmack/plugin/scripts/worker-service.cjs"'

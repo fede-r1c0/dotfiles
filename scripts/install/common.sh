@@ -26,15 +26,19 @@ backup_existing_dotfiles() {
     local f
     for f in "${files[@]}"; do
         if [[ -e "$HOME/$f" && ! -L "$HOME/$f" ]]; then
-            mkdir -p "$backup_dir/$(dirname "$f")"
-            cp -R "$HOME/$f" "$backup_dir/$f"
+            run mkdir -p "$backup_dir/$(dirname "$f")"
+            run cp -R "$HOME/$f" "$backup_dir/$f"
             backed_up=$((backed_up + 1))
         fi
     done
 
     if (( backed_up > 0 )); then
         log_info "Backup de $backed_up archivos en $backup_dir"
-        echo "$backup_dir" > /tmp/dotfiles-last-backup
+        if (( DRY_RUN )); then
+            log_info "[DRY-RUN] echo $backup_dir > /tmp/dotfiles-last-backup"
+        else
+            echo "$backup_dir" > /tmp/dotfiles-last-backup
+        fi
     else
         log_info "Nada que respaldar (no hay archivos no-symlink)"
     fi

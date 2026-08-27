@@ -7,6 +7,7 @@ fi
 
 # If you come from bash you might have to change your $PATH.
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+typeset -U path PATH  # dedupe PATH entries (first occurrence wins)
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -70,13 +71,9 @@ for conf in "$HOME/.zsh/"*.zsh; do
 done
 unset conf
 
-export PATH="$HOME/.local/bin:$PATH"
 
 # Machine-local overrides (not tracked in git): AWS profiles, IDE injections, etc.
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
-
-# Workaround: kiro-cli-term (figterm) hardcodes Q_TERM=2.6.1 bug in 2.13.0
-export Q_TERM=2.13.0
 
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"

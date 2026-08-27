@@ -32,6 +32,7 @@ jobs:
             zsh/.zsh/scripts/git-branch-cleanup.sh \
             zsh/.zsh/scripts/git-branch-update.sh \
             zsh/.zsh/scripts/hist-hygiene.sh \
+            zsh/.zsh/scripts/terragrunt-cache-clean.sh \
             zsh/.zsh/scripts/lib/*.sh
 
   dry-run:
